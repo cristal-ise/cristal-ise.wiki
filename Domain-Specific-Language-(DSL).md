@@ -1,12 +1,16 @@
-External links to use groovy language for a DSL:
+Rread this documents to learn how groovy language can be used to build internal DSL:
 
+- https://martinfowler.com/books/dsl.html
 - http://www.groovy-lang.org/style-guide.html
 - http://www.groovy-lang.org/dsls.html
 
-# Schema
-An Item requires a valid schema (see XMLSchema for more details). Creating an XSD with few elements is relatively easy but as it grows readability is becoming a problem. The CRISTAL-iSE DSL based on Groovy scripting is used to address this challenge.
+# Purpose
+TBD
 
-**Exapmle:**
+## Define a Schema
+Creating an XSD with few fields (elements) is relatively easy but as number or the complexity of elements grows the readability of the XSD becoming a problem. The CRISTAL-iSE DSL based on Groovy scripting is used to address this challenge.
+
+**Example:**
 ```groovy
 Schema('test', 'Employee', 0) {
     struct(name: 'Employee', documentation: 'Employee data', useSequence: true) {
@@ -22,12 +26,25 @@ Schema('test', 'Employee', 0) {
 }
 ```
 
-**Schema** - defines the nameSpace, name and version and structure of the XML Schema to be generated.
+### Schema
+Defines the XML Schema which is stored in description `Schema Item` (the equivalent of an xsd file)
+* Parameters
+  * namespace(optional) - normally the namespace of the module which is added to the DomainPath
+  * name - name of the Schema Item
+  * version - version of the Schema Item
+  * closure - defines the actual structure.
 
+### struct
+Defines an xml element which contains other elements (i.e. xs:complexType)
+* Parameters
+  * name - name of the element, it is often the root element
+  * documentation - defines xs:documentation within the xs:annotation
+  * useSequence - whether the xs:complexType is a xs:sequence or xs:all (default)
+  * multiplicity - specifies the minOccurs and maxOccurs xsd elements
+  * closure - defines the actual content of the element
 
-* struct - defines a element which contains other elements. It is a Groovy closure used to build the elements of the schema definition.
+* Elements within the closure:
   * struct - defines a element which contains other elements
-  * multiplicity - provides values for minOccurs and maxOccurs
   * attribute - defines an attribute of the element (struct or field)
     * values - provides values for the enumeration
     * type - the schema element type. It could be one of the following: string, decimal, integer, boolean. date, time
@@ -53,6 +70,7 @@ Schema('test', 'Employee', 0) {
 |inputType|String|Examples are text and password|
 |min|Integer|The minimum value|
 |max|Integer|The maximum value|
+|mask|String|String compatible with the Mask input component of primeng|
 |value|String|Default value|
 |updateScriptRef|String|Defines the Script name and version which is executed when the from generated from the XML Schema has to be updated|
 |updateQueryRef|String|Defines the Query name and version which is executed when the from generated from the XML Schema has to be updated|
