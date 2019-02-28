@@ -41,9 +41,10 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
   * documentation - defines xs:documentation within the xs:annotation
   * useSequence - whether the xs:complexType is a xs:sequence or xs:all (default)
   * multiplicity - specifies the minOccurs and maxOccurs xsd elements
-  * closure - defines the actual content of the element
-
-* Elements within the closure: [struct](#struct), [attribute ](#attribute ), [field](#field) 
+  * closure - defines the actual content of the element (dsl builder style)
+    * [struct](#struct)
+    * [attribute](#attribute)
+    * [field](#field) 
 
 ### attribute
 Defines an xs:attribute of the xml element. it can be used for building struct and field
@@ -56,14 +57,13 @@ Defines an xs:attribute of the xml element. it can be used for building struct a
   * range - example: `[0..10)` - defines values for xs:minExclusive, xs:minInclusive, xs:maxExclusive, xs:maxInclusive
 
 ### field
-Defines element within the struct. Inherits all functionalities of `attribute`
+Defines element within the struct. Inherits all functionalities of [attribute](#attribute)
 * Parameters
-  * multiplicity - extends attribute to  provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
-
-* Elements within the closure
-  * [unit](#unit)
-  * [listOfValues](#listOfValues)
-  * [dynamicForms](#dynamicForms)
+  * multiplicity - extends attribute to provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
+  * closure - defines dsl builder style extra functionality
+    * [unit](#unit)
+    * [listOfValues](#listOfValues)
+    * [dynamicForms](#dynamicForms)
 
 ### unit
 Defines an xs:attribute called `unit` within the element defined by field
