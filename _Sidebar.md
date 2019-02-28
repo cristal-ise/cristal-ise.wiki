@@ -14,6 +14,7 @@
    * [[Technical Introduction]]
    * [Client API](API)
    * [[Developer Guide]]
+   * [[Domain Specific Language (DSL)]]
    * [JavaDoc](http://javadoc.io/doc/org.cristalise/cristalise-kernel)
 * Tutorials
    * Basic: [Create Patient](Basic-Tutorial)
