@@ -71,6 +71,8 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
 |min|Integer|The minimum value|
 |max|Integer|The maximum value|
 |mask|String|String compatible with the Mask input component of primeng|
+|totalDigits|Integer|Specifies the exact number of digits allowed. Must be greater than zero|
+|fractionDigits|Integer|Specifies the maximum number of decimal places allowed. Must be equal to or greater than zero|
 |value|String|Default value|
 |updateScriptRef|String|Defines the Script name and version which is executed when the from generated from the XML Schema has to be updated|
 |updateQueryRef|String|Defines the Query name and version which is executed when the from generated from the XML Schema has to be updated|
