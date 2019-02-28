@@ -44,12 +44,18 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
   * closure - defines the actual content of the element
 
 * Elements within the closure:
-  * struct - defines a element which contains other elements
-  * attribute - defines an attribute of the element (struct or field)
+  * struct - the element could contain other complexTypes
+  * attribute - 
+  * field - 
+
+### attribute
+Defines an xs:attribute of the xml element. it can be used for building struct and field
     * values - provides values for the enumeration
     * type - the schema element type. It could be one of the following: string, decimal, integer, boolean. date, time
     * pattern - regex pattern to evaluate the vaule of the attribute
-  * field - defines element.within the struct
+
+### field
+Defines element within the struct
     * multiplicity - provides values for minOccurs and maxOccurs
     * values - provides values for the enumeration
     * pattern - regex pattern to evaluate the vaule of the feild
