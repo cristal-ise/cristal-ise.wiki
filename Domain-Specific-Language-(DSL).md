@@ -56,7 +56,7 @@ Defines an xs:attribute of the xml element. it can be used for building struct a
   * type - the schema element type. It could be one of the following: string, decimal, integer, boolean. date, time
   * pattern - regex pattern to evaluate the value
   * default - default value
-  * range - `[0..10)` - defines values for xs:minExclusive, xs:minInclusive, xs:maxExclusive, xs:maxInclusive
+  * range - example: `[0..10)` - defines values for xs:minExclusive, xs:minInclusive, xs:maxExclusive, xs:maxInclusive
 
 ### field
 Defines element within the struct. Inherits all functionalities of `attribute`
