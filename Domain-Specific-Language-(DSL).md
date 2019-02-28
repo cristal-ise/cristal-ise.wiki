@@ -50,20 +50,22 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
 
 ### attribute
 Defines an xs:attribute of the xml element. it can be used for building struct and field
-    * values - provides values for the enumeration
-    * type - the schema element type. It could be one of the following: string, decimal, integer, boolean. date, time
-    * pattern - regex pattern to evaluate the vaule of the attribute
+* Parameters
+  * multiplicity - can only be 1, 0..1 or 1..1. calculates the `required` flag of attribute
+  * values - provides accepted values for the xs:enumeration
+  * type - the schema element type. It could be one of the following: string, decimal, integer, boolean. date, time
+  * pattern - regex pattern to evaluate the value
+  * default - default value
+  * range - `[0..10)` - defines values for xs:minExclusive, xs:minInclusive, xs:maxExclusive, xs:maxInclusive
 
 ### field
-Defines element within the struct
-    * multiplicity - provides values for minOccurs and maxOccurs
-    * values - provides values for the enumeration
-    * pattern - regex pattern to evaluate the vaule of the feild
-    * type - the schema element type. It could be one of the following: string, decimal, integer, boolean, date, time 
-    * unit - defines an attribute called unit within the element defined by field
+Defines element within the struct. Inherits all functionalities of `attribute`
+* Parameters
+  * multiplicity - extends attribute to  provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
+  * unit - defines an attribute called unit within the element defined by field
     * values - provides values for the enumeration of the unit
-    * listOfValues - a field argument used to get list of items from a script
-    * dynamicForms - provides dynamic field capabilities for WebUI.  A field based on metadata  
+  * listOfValues - a field argument used to get list of items from a script
+  * dynamicForms - provides dynamic field capabilities for WebUI.  A field based on metadata  
 
 |Property|Type|Description|
 | ------- | - | --------- |
