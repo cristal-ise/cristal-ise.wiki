@@ -10,18 +10,18 @@ DSL was created to easy the management of cristal-ise resources, especially the 
 ## Define a Schema
 Creating an XSD with few fields (elements) is relatively easy but as number or the complexity of elements grows the readability of the XSD becoming a problem. The CRISTAL-iSE DSL based on Groovy scripting is used to address this challenge.
 
-**Example:**
+**Comprehensive Example:**
 ```groovy
 Schema('test', 'Employee', 0) {
     struct(name: 'Employee', documentation: 'Employee data', useSequence: true) {
         field(name: 'Name', type: 'string') {
             dynamicForms(label: 'UserName')
         }
-        field(name: 'Title', type: 'string', values: ['Mr','Mrs','Miss','Ms','Sir','Dr','dr'])
+        field(name: 'Title', type: 'string', values: ['Mr','Mrs','Dr'])
         field(name: 'Department', type: 'string') {
-            listOfValues(scriptRef: 'Department_QueryList:0')
+            listOfValues(scriptRef: 'Department_QueryList:0') //the list of departments queried by a script
         }
-        field(name: 'DateOfHire', type: 'date', multiplicity: '0..1')
+        field(name: 'DateOfHire', type: 'date', multiplicity: '0..1') //optional field
     }
 }
 ```
