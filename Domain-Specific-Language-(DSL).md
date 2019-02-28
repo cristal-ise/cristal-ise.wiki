@@ -43,10 +43,7 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
   * multiplicity - specifies the minOccurs and maxOccurs xsd elements
   * closure - defines the actual content of the element
 
-* Elements within the closure
-  * struct - the element could contain other complexTypes
-  * attribute - 
-  * field - 
+* Elements within the closure: [struct](#struct), [attribute ](#attribute ), [field](#field) 
 
 ### attribute
 Defines an xs:attribute of the xml element. it can be used for building struct and field
