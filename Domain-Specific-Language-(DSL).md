@@ -37,11 +37,11 @@ Defines the XML Schema which is stored in description `Schema Item` (the equival
 ### struct
 Defines an xml element which contains other elements (i.e. xs:complexType)
 * Parameters
-  * name - name of the element, it is often the root element
-  * documentation - defines xs:documentation within the xs:annotation
-  * useSequence - whether the xs:complexType is a xs:sequence or xs:all (default)
-  * multiplicity - specifies the minOccurs and maxOccurs xsd elements
-  * closure - defines the actual content of the element (dsl builder style)
+  * `name` - name of the element, it is often the root element
+  * `documentation` - defines xs:documentation within the xs:annotation
+  * `useSequence` - whether the xs:complexType is a xs:sequence or xs:all (default)
+  * `multiplicity` - specifies the minOccurs and maxOccurs xsd elements
+  * `closure` - defines the actual content of the element (dsl builder style)
     * [struct](#struct)
     * [attribute](#attribute)
     * [field](#field) 
@@ -49,17 +49,17 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
 ### attribute
 Defines an xs:attribute of the xml element. it can be used for building struct and field
 * Parameters
-  * multiplicity - can only be 1, 0..1 or 1..1. calculates the `required` flag of attribute
-  * values - provides accepted values for the xs:enumeration
-  * type - the schema element type. It could be one of the following: string, decimal, integer, boolean. date, time
-  * pattern - regex pattern to evaluate the value
-  * default - default value
-  * range - example: `[0..10)` - defines values for xs:minExclusive, xs:minInclusive, xs:maxExclusive, xs:maxInclusive
+  * `multiplicity` - can only be 1, 0..1 or 1..1. calculates the `required` flag of attribute
+  * `values` - provides accepted values for the xs:enumeration
+  * `type` - the schema element type. It could be one of the following: string, decimal, integer, boolean. date, time
+  * `pattern` - regex pattern to evaluate the value
+  * `default` - default value
+  * `range` - example: `[0..10)` - defines values for xs:minExclusive, xs:minInclusive, xs:maxExclusive, xs:maxInclusive
 
 ### field
 Defines element within the struct. Inherits all functionalities of [attribute](#attribute)
 * Parameters
-  * multiplicity - extends attribute to provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
+  * `multiplicity` - extends attribute to provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
   * closure - defines dsl builder style extra functionality
     * [unit](#unit)
     * [listOfValues](#listOfValues)
@@ -68,8 +68,8 @@ Defines element within the struct. Inherits all functionalities of [attribute](#
 ### unit
 Defines an xs:attribute called `unit` within the element defined by field
 * Paremeters
-  * values - provides values for the xs:enumeration of the unit
-  * default - default value of the xs:attribute
+  * `values` - provides values for the xs:enumeration of the unit
+  * `default` - default value of the xs:attribute
 
 ### listOfValues
 a field argument used to get list of items from a script
