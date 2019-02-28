@@ -19,9 +19,9 @@ Schema('test', 'Employee', 0) {
         }
         field(name: 'Title', type: 'string', values: ['Mr','Mrs','Dr'])
         field(name: 'Department', type: 'string') {
-            listOfValues(scriptRef: 'Department_QueryList:0') //the list of departments queried by a script
+            listOfValues(scriptRef: 'Department_QueryList:0')
         }
-        field(name: 'DateOfHire', type: 'date', multiplicity: '0..1') //optional field
+        field(name: 'DateOfHire', type: 'date', multiplicity: '0..1')
     }
 }
 ```
@@ -43,7 +43,7 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
   * multiplicity - specifies the minOccurs and maxOccurs xsd elements
   * closure - defines the actual content of the element
 
-* Elements within the closure:
+* Elements within the closure
   * struct - the element could contain other complexTypes
   * attribute - 
   * field - 
@@ -62,25 +62,46 @@ Defines an xs:attribute of the xml element. it can be used for building struct a
 Defines element within the struct. Inherits all functionalities of `attribute`
 * Parameters
   * multiplicity - extends attribute to  provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
-  * unit - defines an attribute called unit within the element defined by field
-    * values - provides values for the enumeration of the unit
-  * listOfValues - a field argument used to get list of items from a script
-  * dynamicForms - provides dynamic field capabilities for WebUI.  A field based on metadata  
 
-|Property|Type|Description|
-| ------- | - | --------- |
-|hidden|Boolean|Makes the field visible or not|
-|required|Boolean|Makes the field mandatory if true|
-|disabled|Boolean|Field is disabled|
-|multiple|Boolean|Allows multiple values or entries|
-|label|String|The custom label to be used for the field|
-|type|String|A textfield, textarea, radio button etc|
-|inputType|String|Examples are text and password|
-|min|Integer|The minimum value|
-|max|Integer|The maximum value|
-|mask|String|String compatible with the Mask input component of primeng|
-|totalDigits|Integer|Specifies the exact number of digits allowed. Must be greater than zero|
-|fractionDigits|Integer|Specifies the maximum number of decimal places allowed. Must be equal to or greater than zero|
-|value|String|Default value|
-|updateScriptRef|String|Defines the Script name and version which is executed when the from generated from the XML Schema has to be updated|
-|updateQueryRef|String|Defines the Query name and version which is executed when the from generated from the XML Schema has to be updated|
+* Elements within the closure
+  * [unit](#unit)
+  * [listOfValues](#listOfValues)
+  * [dynamicForms](#dynamicForms)
+
+### unit
+Defines an xs:attribute called `unit` within the element defined by field
+* Paremeters
+  * values - provides values for the xs:enumeration of the unit
+  * default - default value of the xs:attribute
+
+### listOfValues
+a field argument used to get list of items from a script
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| scriptRef | String | Defines the Script name and version (e.g. GetShiftNames:0') |
+| queryRef | String | Defines the Query name and version (e.g. QueryShiftNames:0') |
+| propertyNames| String | Comma separated list of ItemProperty names |
+| inputName| String | The name of the input variable |
+| values | List<String> | Use these values as html option |
+
+### dynamicForms
+Provides customization capabilities for WebUI
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| hidden | Boolean | Makes the field visible or not |
+| required | Boolean | Makes the field mandatory if true |
+| disabled | Boolean | Field is disabled |
+| multiple | Boolean | Allows multiple values or entries |
+| label | String | The custom label to be used for the field |
+| type | String | A textfield, textarea, radio button etc |
+| inputType | String | Examples are text and password|
+| min | Integer | The minimum value |
+| max | Integer | The maximum value |
+| mask | String | String compatible with the Mask input component of primeng |
+| totalDigits | Integer | Specifies the exact number of digits allowed. Must be greater than zero |
+| fractionDigits | Integer | Specifies the maximum number of decimal places allowed. Must be equal to or greater than zero |
+| value | String | Default value |
+| updateScriptRef | String | Defines the Script name and version which is executed when the from generated from the XML Schema has to be updated |
+| updateQueryRef | String |Defines the Query name and version which is executed when the from generated from the XML Schema has to be updated |
