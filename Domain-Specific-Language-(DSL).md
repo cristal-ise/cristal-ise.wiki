@@ -57,7 +57,9 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
     * unit - defines an attribute called unit within the element defined by field
     * values - provides values for the enumeration of the unit
     * listOfValues - a field argument used to get list of items from a script
-    * dynamicForms - provides dynamic field capabilities for WebUI.  A field based on metadata  |Property|Type|Description|
+    * dynamicForms - provides dynamic field capabilities for WebUI.  A field based on metadata  
+
+|Property|Type|Description|
 | ------- | - | --------- |
 |hidden|Boolean|Makes the field visible or not|
 |required|Boolean|Makes the field mandatory if true|
