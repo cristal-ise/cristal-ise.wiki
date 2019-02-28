@@ -5,7 +5,7 @@ Rread this documents to learn how groovy language can be used to build internal 
 - http://www.groovy-lang.org/dsls.html
 
 # Purpose
-DSL was created to easy the management of cristal-ise resources, especially the generation and maintenance of XML files. Currently it can generate and update all files required to build and bootstrap a module, but ultimately it can replace the complete boostrap mechanism. Also it can be used to generate XMLs for unit and functional tests.
+DSL was created to ease the management of cristal-ise resources, especially the generation and maintenance of XML files. Currently it can generate and update all files required to build and bootstrap a module, but ultimately it can replace the complete boostrap mechanism. Also it can be used to generate XMLs and resource Items for unit and functional tests.
 
 ## Define a Schema
 Creating an XSD with few fields (elements) is relatively easy but as number or the complexity of elements grows the readability of the XSD becoming a problem. The CRISTAL-iSE DSL based on Groovy scripting is used to address this challenge.
