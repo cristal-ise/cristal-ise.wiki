@@ -32,7 +32,8 @@ Defines the XML Schema which is stored in description `Schema Item` (the equival
   * namespace(optional) - normally the namespace of the module which is added to the DomainPath
   * name - name of the Schema Item
   * version - version of the Schema Item
-  * closure - defines the actual structure.
+  * closure - includes the following elements to define the actual structure
+    * [struct](#struct)
 
 ### struct
 Defines an xml element which contains other elements (i.e. xs:complexType)
@@ -41,7 +42,7 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
   * `documentation` - defines xs:documentation within the xs:annotation
   * `useSequence` - whether the xs:complexType is a xs:sequence or xs:all (default)
   * `multiplicity` - specifies the minOccurs and maxOccurs xsd elements
-  * `closure` - defines the actual content of the element (dsl builder style)
+  * `closure` - includes the following elements to define the actual content of the element
     * [struct](#struct)
     * [attribute](#attribute)
     * [field](#field) 
@@ -60,7 +61,7 @@ Defines an xs:attribute of the xml element. it can be used for building struct a
 Defines element within the struct. Inherits all functionalities of [attribute](#attribute)
 * Parameters
   * `multiplicity` - extends attribute to provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
-  * closure - defines dsl builder style extra functionality
+  * closure - includes the following elements to define extra functionality
     * [unit](#unit)
     * [listOfValues](#listOfValues)
     * [dynamicForms](#dynamicForms)
