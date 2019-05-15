@@ -43,8 +43,8 @@ These properties configure server or client processes. Some are included in modu
 | DSL.GenerateModuleXml| DSL (Client) | Disables module.xml generation (default: true) | Boolean |
 | JOOQ.domainHandlers | ? | Comma separated list of fully qualified class names implementing the `JooqDomainHandler` interface | String |
 | JOOQ.disableDomainCreateTables | ? | Disables the invocation of `createTables(DSLContext)` on `JooqDomainHandler` instances from `JooqClusterStorage.initialiseHandlers()` (default: false) | Boolean | 
-| PredefinedStep.AgentRole.enableAdmin | Server | TBD (default: false) | Boolean | 
-| PredefinedStep.Erase.roles | Server | TBD | String | 
+| PredefinedStep.AgentRole.enableAdmin | Server | Set it true to switch on original Admin role settings in certain predefined steps (default: false) | Boolean | 
+| PredefinedStep.Erase.roles | Server | Comma seperated list of Roles that are also enabled for the Erase predefined step. It only works when PredefinedStep.AgentRole.enableAdmin is set to true | String | 
 
 
 ## Module-specific
