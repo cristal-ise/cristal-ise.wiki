@@ -56,6 +56,8 @@ Defines an xs:attribute of the xml element. it can be used for building struct a
   * `pattern` - regex pattern to evaluate the value
   * `default` - default value
   * `range` - example: `[0..10)` - defines values for xs:minExclusive, xs:minInclusive, xs:maxExclusive, xs:maxInclusive
+  * `totalDigits` - Specifies the exact number of digits allowed. Must be greater than zero
+  * `fractionDigits` - Specifies the maximum number of decimal places allowed. Must be equal to or greater than zero
 
 ### field
 Defines element within the struct. Inherits all functionalities of [attribute](#attribute)
@@ -98,8 +100,6 @@ Provides customization capabilities for WebUI
 | min | Integer | The minimum value |
 | max | Integer | The maximum value |
 | mask | String | String compatible with the Mask input component of primeng |
-| totalDigits | Integer | Specifies the exact number of digits allowed. Must be greater than zero |
-| fractionDigits | Integer | Specifies the maximum number of decimal places allowed. Must be equal to or greater than zero |
 | value | String | Default value |
 | updateScriptRef | String | Defines the Script name and version which is executed when the from generated from the XML Schema has to be updated |
 | updateQueryRef | String |Defines the Query name and version which is executed when the from generated from the XML Schema has to be updated |
