@@ -1,4 +1,4 @@
-Rread this documents to learn how groovy language can be used to build internal DSL:
+Read this documents to learn how groovy language can be used to build internal DSL:
 
 - https://martinfowler.com/books/dsl.html
 - http://www.groovy-lang.org/style-guide.html
