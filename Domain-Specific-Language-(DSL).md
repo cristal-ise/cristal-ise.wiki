@@ -103,10 +103,10 @@ Provides customization capabilities for WebUI
 | value | String | Default value |
 | updateScriptRef | String | Defines the Script name and version which is executed when the from generated from the XML Schema has to be updated |
 | updateQueryRef | String |Defines the Query name and version which is executed when the from generated from the XML Schema has to be updated |
-| outOfScope| OutOfScope |Defines Acceptable warnings or limits in the field |
+| outOfScope| OutOfScope |Defines Acceptable warnings or limits in the field via regex pattern or javascript expression |
 
 ### OutOfScope
-Provides customization capabilities for WebUI
+Limits or warns the value of the field but still can send the form
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
