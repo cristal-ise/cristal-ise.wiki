@@ -13,17 +13,23 @@ Creating an XSD with few fields (elements) is relatively easy but as number or t
 **Comprehensive Example:**
 ```groovy
 Schema('test', 'Employee', 0) {
-    struct(name: 'Employee', documentation: 'Employee data', useSequence: true) {
-        dynamicForms(width: '50%')
-        field(name: 'Name', type: 'string') {
-            dynamicForms(label: 'UserName')
-        }
-        field(name: 'Title', type: 'string', values: ['Mr','Mrs','Dr'])
-        field(name: 'Department', type: 'string') {
-            listOfValues(scriptRef: 'Department_QueryList:0')
-        }
-        field(name: 'DateOfHire', type: 'date', multiplicity: '0..1')
+  struct(name: 'Employee', documentation: 'Employee data', useSequence: true) {
+    dynamicForms(width: '50%')
+    field(name: 'Name', type: 'string') {
+      dynamicForms(label: 'UserName') {
+        warning (pattern: '^[A-Za-z]{1,12}$', message: 'Can only contain letters, maximum 12')
+      }
     }
+    field(name: 'Title', type: 'string', values: ['Mr','Mrs','Dr'])
+    field(name: 'Department', type: 'string') {
+      listOfValues(scriptRef: 'Department_QueryList:0')
+    }
+    field(name: 'DateOfHire', type: 'date', multiplicity: '0..1') {
+      dynamicForms {
+        warning (expression: "var m = moment(element.value, 'YYYY-MM-DD'); m.isValid();", message: 'Has to be in YYYY-MM-DD format')
+      }
+    }
+  }
 }
 ```
 
