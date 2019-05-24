@@ -50,8 +50,9 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
     * [field](#field) 
 
 ### *struct* dynamicforms
-Provides customization capabilities for WebUI
-    * `width` - specifies the width of the form. The width can be in % or in px or whatever HTML allows. See example above.
+Provides customization capabilities for WebUI.  
+* Parameters:
+  * `width` - specifies the width of the form. The width can be in % or in px or whatever HTML allows. See example above.
 
 ### *struct* attribute
 Defines an xs:attribute of the xml element. it can be used for building struct and field
@@ -75,7 +76,7 @@ Defines element within the struct. Inherits all functionalities of [attribute](#
     * [dynamicForms](#field-dynamicForms)
     * [warning](#field-warning)
 
-### *field* unit
+### **field**
 Defines an xs:attribute called `unit` within the element defined by field
 * Paremeters
   * `values` - provides values for the xs:enumeration of the unit
