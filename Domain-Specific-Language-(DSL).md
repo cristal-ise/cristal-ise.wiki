@@ -66,7 +66,7 @@ Defines an xs:attribute of the xml element. it can be used for building struct a
   * `totalDigits` - Specifies the exact number of digits allowed. Must be greater than zero
   * `fractionDigits` - Specifies the maximum number of decimal places allowed. Must be equal to or greater than zero
 
-### *struct* field
+### **field**
 Defines element within the struct. Inherits all functionalities of [attribute](#attribute)
 * Parameters
   * `multiplicity` - extends attribute to provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
@@ -76,7 +76,7 @@ Defines element within the struct. Inherits all functionalities of [attribute](#
     * [dynamicForms](#field-dynamicForms)
     * [warning](#field-warning)
 
-### **field**
+### *field* unit
 Defines an xs:attribute called `unit` within the element defined by field
 * Paremeters
   * `values` - provides values for the xs:enumeration of the unit
