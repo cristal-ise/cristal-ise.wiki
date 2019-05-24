@@ -14,6 +14,7 @@ Creating an XSD with few fields (elements) is relatively easy but as number or t
 ```groovy
 Schema('test', 'Employee', 0) {
     struct(name: 'Employee', documentation: 'Employee data', useSequence: true) {
+        dynamicForms(width: '50%')
         field(name: 'Name', type: 'string') {
             dynamicForms(label: 'UserName')
         }
@@ -44,10 +45,11 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
   * `multiplicity` - specifies the minOccurs and maxOccurs xsd elements
   * `closure` - includes the following elements to define the actual content of the element
     * [struct](#struct)
-    * [attribute](#attribute)
+    * [dynamicForms](#struct dynamicForms)
+    * [attribute](#struct attribute)
     * [field](#field) 
 
-### attribute
+### *struct* attribute
 Defines an xs:attribute of the xml element. it can be used for building struct and field
 * Parameters
   * `multiplicity` - can only be 1, 0..1 or 1..1. calculates the `required` flag of attribute
@@ -59,7 +61,7 @@ Defines an xs:attribute of the xml element. it can be used for building struct a
   * `totalDigits` - Specifies the exact number of digits allowed. Must be greater than zero
   * `fractionDigits` - Specifies the maximum number of decimal places allowed. Must be equal to or greater than zero
 
-### field
+### *struct* field
 Defines element within the struct. Inherits all functionalities of [attribute](#attribute)
 * Parameters
   * `multiplicity` - extends attribute to provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
@@ -105,11 +107,15 @@ Provides customization capabilities for WebUI
 | updateQueryRef | String |Defines the Query name and version which is executed when the from generated from the XML Schema has to be updated |
 | outOfScope| OutOfScope |Defines Acceptable warnings or limits in the field via regex pattern or javascript expression |
 
-### OutOfScope
-Limits or warns the value of the field but still can send the form
+<p style="margin-left: 20px">
+
+   ### Warning
+   Displays a warning on the field, but the value can be saved, the field is still valid.  
+   The warning is shown if the field does not match the **pattern **or if the **expression** evaluates to false.
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| pattern | String | Regex pattern to be test in webui (e.g. `'^[0-9]{1,4}$'`) |
-| expression | String | Javascript condition to be evaluated in webui (e.g. `'element.value < 5000'`) |
-| message | String | Warning message if the pattern or expression doesn't match |
+| pattern | String | Regex pattern to be tested in webui (e.g. `'^[0-9]{1,4}$'`) |
+| expression | String | Javascript condition to be evaluated in webui (e.g. `'element.value < 5000'`). The values of other fields can be referenced in the following way:  |
+| message | String | Warning message if the pattern doesn't match or expression evaluates to false |
+</p>
