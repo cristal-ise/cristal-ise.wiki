@@ -45,9 +45,13 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
   * `multiplicity` - specifies the minOccurs and maxOccurs xsd elements
   * `closure` - includes the following elements to define the actual content of the element
     * [struct](#struct)
-    * [dynamicForms](#struct dynamicForms)
-    * [attribute](#struct attribute)
+    * [dynamicForms](#struct-dynamicForms)
+    * [attribute](#struct-attribute)
     * [field](#field) 
+
+### *struct* dynamicforms
+Provides customization capabilities for WebUI
+    * `width` - specifies the width of the form. The width can be in % or in px or whatever HTML allows. See example above.
 
 ### *struct* attribute
 Defines an xs:attribute of the xml element. it can be used for building struct and field
@@ -66,17 +70,18 @@ Defines element within the struct. Inherits all functionalities of [attribute](#
 * Parameters
   * `multiplicity` - extends attribute to provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
   * closure - includes the following elements to define extra functionality
-    * [unit](#unit)
-    * [listOfValues](#listOfValues)
-    * [dynamicForms](#dynamicForms)
+    * [unit](#field-unit)
+    * [listOfValues](#field-listOfValues)
+    * [dynamicForms](#field-dynamicForms)
+    * [warning](#field-warning)
 
-### unit
+### *field* unit
 Defines an xs:attribute called `unit` within the element defined by field
 * Paremeters
   * `values` - provides values for the xs:enumeration of the unit
   * `default` - default value of the xs:attribute
 
-### listOfValues
+### *field* listOfValues
 a field argument used to get list of items from a script
 
 | Property | Type | Description |
@@ -87,7 +92,7 @@ a field argument used to get list of items from a script
 | inputName| String | The name of the input variable |
 | values | List<String> | Use these values as html option |
 
-### dynamicForms
+### *field* dynamicForms
 Provides customization capabilities for WebUI
 
 | Property | Type | Description |
@@ -109,9 +114,9 @@ Provides customization capabilities for WebUI
 
 <p style="margin-left: 20px">
 
-   ### Warning
-   Displays a warning on the field, but the value can be saved, the field is still valid.  
-   The warning is shown if the field does not match the **pattern **or if the **expression** evaluates to false.
+### *field* warning
+Displays a warning on the field, but the value can be saved, the field is still valid.  
+The warning is shown if the field does not match the **pattern **or if the **expression** evaluates to false.
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
