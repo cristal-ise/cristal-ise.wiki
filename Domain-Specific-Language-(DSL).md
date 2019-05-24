@@ -110,6 +110,6 @@ Limits or warns the value of the field but still can send the form
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| pattern | String | Regex pattern to be test in webui (e.g. '^[0-9]{1,4}$') |
-| expression | String | Javascript condition to be evaluated in webui (e.g. 'element.value < 5000') |
+| pattern | String | Regex pattern to be test in webui (e.g. `'^[0-9]{1,4}$'`) |
+| expression | String | Javascript condition to be evaluated in webui (e.g. `'element.value < 5000'`) |
 | message | String | Warning message if the pattern or expression doesn't match |
