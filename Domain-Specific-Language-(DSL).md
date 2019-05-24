@@ -103,3 +103,13 @@ Provides customization capabilities for WebUI
 | value | String | Default value |
 | updateScriptRef | String | Defines the Script name and version which is executed when the from generated from the XML Schema has to be updated |
 | updateQueryRef | String |Defines the Query name and version which is executed when the from generated from the XML Schema has to be updated |
+| outOfScope| OutOfScope |Defines Acceptable warnings or limits in the field |
+
+### OutOfScope
+Provides customization capabilities for WebUI
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| pattern | String | Regex pattern to be test in webui |
+| expression | String | Javascript condition to be evaluated in webui |
+| message | String | Warning message if the pattern or expression doesn't match |
