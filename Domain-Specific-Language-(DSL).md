@@ -128,6 +128,6 @@ The warning is shown if the field does not match the **pattern **or if the **exp
 | Property | Type | Description |
 | -------- | ---- | ----------- |
 | pattern | String | Regex pattern to be tested in webui (e.g. `'^[0-9]{1,4}$'`) |
-| expression | String | Javascript condition to be evaluated in webui (e.g. `'element.value < 5000'`). The values of other fields can be referenced in the following way:  |
+| expression | String | Javascript condition to be evaluated in webui (e.g. `'element.value < 5000'`). The values of other fields can be referenced in the following way: (e.g. `'element.value <= form.group.find(element => element.id === "AllocatedQuantity").value'`) form is initiated in webui-lib |
 | message | String | Warning message if the pattern doesn't match or expression evaluates to false |
 </p>
