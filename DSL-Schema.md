@@ -1,4 +1,3 @@
-## Define a Schema
 Creating an XSD with few fields (elements) is relatively easy but as number or the complexity of elements grows the readability of the XSD becoming a problem. Also the The CRISTAL-iSE DSL based on Groovy scripting is used to address this challenge.
 
 **Comprehensive Example:**
@@ -24,7 +23,7 @@ Schema('test', 'Employee', 0) {
 }
 ```
 
-### Schema
+## Schema
 Defines the XML Schema which is stored in description `Schema Item` (the equivalent of an xsd file)
 * Parameters
   * namespace(optional) - normally the namespace of the module which is added to the DomainPath
@@ -33,7 +32,7 @@ Defines the XML Schema which is stored in description `Schema Item` (the equival
   * closure - includes the following elements to define the actual structure
     * [struct](#struct)
 
-### struct
+## struct
 Defines an xml element which contains other elements (i.e. xs:complexType)
 * Parameters
   * `name` - name of the element, it is often the root element
@@ -63,7 +62,7 @@ Defines an xs:attribute of the xml element. it can be used for building struct a
   * `totalDigits` - Specifies the exact number of digits allowed. Must be greater than zero
   * `fractionDigits` - Specifies the maximum number of decimal places allowed. Must be equal to or greater than zero
 
-### **field**
+## **field**
 Defines element within the struct. Inherits all functionalities of [attribute](#attribute)
 * Parameters
   * `multiplicity` - extends attribute to provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
