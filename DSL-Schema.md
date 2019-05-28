@@ -42,7 +42,7 @@ Defines an xml element which contains other elements (i.e. xs:complexType)
   * `closure` - includes the following elements to define the actual content of the element
     * [struct](#struct)
     * [dynamicForms](#struct-dynamicForms)
-    * [attribute](#struct-attribute)
+    * [attribute](#attribute)
     * [field](#field) 
 
 ### *struct* dynamicforms
@@ -50,7 +50,7 @@ Provides customization capabilities for WebUI.
 * Parameters:
   * `width` - specifies the width of the form. The width can be in % or in px or whatever HTML allows. See example above.
 
-### *struct* attribute
+## *struct* attribute
 Defines an xs:attribute of the xml element. it can be used for building struct and field
 * Parameters
   * `multiplicity` - can only be 1, 0..1 or 1..1. calculates the `required` flag of attribute
@@ -67,6 +67,7 @@ Defines element within the struct. Inherits all functionalities of [attribute](#
 * Parameters
   * `multiplicity` - extends attribute to provides values for minOccurs and maxOccurs and to accept xs:maxOccurs greater than 1 or unbounded
   * closure - includes the following elements to define extra functionality
+    * [attribute](#attribute)
     * [unit](#field-unit)
     * [listOfValues](#field-listOfValues)
     * [dynamicForms](#field-dynamicForms)
