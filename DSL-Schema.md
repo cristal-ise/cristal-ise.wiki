@@ -99,6 +99,7 @@ Provides customization capabilities for WebUI
 | required | Boolean | Makes the field mandatory if true |
 | disabled | Boolean | Field is disabled |
 | multiple | Boolean | Allows multiple values or entries |
+| grid     | String| Custom grid for grouping of fields |
 | label | String | The custom label to be used for the field |
 | type | String | A textfield, textarea, radio button etc |
 | inputType | String | Examples are text and password|
