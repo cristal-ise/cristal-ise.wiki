@@ -123,3 +123,33 @@ The warning is shown if the field does not match the **pattern** or if the **exp
 | expression | String | Javascript condition to be evaluated in webui (e.g. `'element.value < 5000'`). The values of other fields can be referenced in the following way: (e.g. `'element.value <= fieldValue("AllocatedQuantity")`) |
 | message | String | Warning message if the pattern doesn't match or expression evaluates to false |
 </p>
+
+# Field Groups
+**Comprehensive Example:**
+```groovy
+def purchaseOrderDetails = Schema(updateSchemaName, 0) {
+    struct(name: updateSchemaName, documentation: 'Defines PurchaseOrder entries', useSequence: true) {
+        struct(name: 'Addresses', useSequence: true, multiplicity: '0..1') {
+            field(name: 'BillingAddress',       type: 'string'){
+                dynamicForms(type: 'SELECT', disabled: true, container: 'ui-g-12', control: 'ui-g-10', labelGrid: 'ui-g-2')
+            }
+            field(name: 'ShippingAddress',      type: 'string'){
+                dynamicForms(type: 'SELECT',  disabled: true)
+            }
+            dynamicForms(container: 'ui-g-6', label: 'Group Title Here')
+        }
+        field(name: 'CustomerReferences',    type: 'string'){dynamicForms(label: 'Customer PO #')}
+        dynamicForms(container: 'ui-g-12', width: '81%')
+    }
+}
+```
+
+**Fields** can have the following **dynamicForms** attributes:
+* `container`: this defines the [Grid CSS Class](https://www.primefaces.org/showcase/ui/panel/grid.xhtml) for the whole field container that contains the label and the control. It defines how many columns of the 12 columns of the struct (panel or form) are taken up by this field. For example `ui-g-6` means half of the width of the struct (panel or form) is allocated to this field container.
+* `control`: this defines the [Grid CSS Class](https://www.primefaces.org/showcase/ui/panel/grid.xhtml) for the control, inside the container (container contains 12 columns, so `control + labelGrid = 12`)
+* `labelGrid`: this defines the [Grid CSS Class](https://www.primefaces.org/showcase/ui/panel/grid.xhtml) for the label, inside the container (container contains 12 columns, so `control + labelGrid = 12`)
+
+**Structs** can have the following **dynamicForms** attributes:
+* `container`: this defines the [Grid CSS Class](https://www.primefaces.org/showcase/ui/panel/grid.xhtml) for the whole group (panel)
+* `label`: this is the title of the group (panel)
+* `width`: the top-level struct (form) can have this atribute to specify the width of the form. The width can be in `%` or in `px` or whatever else is allowed in HTML.
