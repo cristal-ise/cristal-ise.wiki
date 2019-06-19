@@ -6,7 +6,7 @@ Schema('test', 'Employee', 0) {
   struct(name: 'Employee', documentation: 'Employee data', useSequence: true) {
     dynamicForms(width: '50%')
     field(name: 'Name', type: 'string') {
-      dynamicForms(label: 'UserName') {
+      dynamicForms(label: 'UserName', updateFields:['Title','Department']) {
         warning (pattern: '^[A-Za-z]{1,12}$', message: 'Can only contain letters, maximum 12')
       }
     }
