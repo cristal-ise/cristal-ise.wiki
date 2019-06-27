@@ -46,7 +46,7 @@ These properties configure server or client processes. Some are included in modu
 | PredefinedStep.AgentRole.enableAdmin | Server | Set it true to switch on original Admin role settings in certain predefined steps (default: false) | Boolean | 
 | PredefinedStep.Erase.roles | Server | Comma seperated list of Roles that are also enabled for the Erase predefined step. It is only needed when `PredefinedStep.AgentRole.enableAdmin` is set to true | String |
 | Shiro.iniFile | Server | The location of the shiro ini file (default: `classpath:shiro.ini`) | String |
-
+| Webui.autoComplete.default | Server | Value of Default autoComplete flag (default=off) used during DynamicForms generation| String |
 
 ## Module-specific
 
