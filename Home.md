@@ -1,4 +1,4 @@
 
 
 
-# Docs moved to https://cristal-ise.readthedocs.io/
+# Docs moved to [[https://cristal-ise.readthedocs.io]]
